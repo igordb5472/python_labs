@@ -1,8 +1,8 @@
-## ЛР6 — CLI‑утилиты с argparse (cat/grep‑lite + конвертеры): Техническое задание
+## ЛР6 — CLI‑утилиты с argparse (cat/grep‑lite + конвертеры)
 
 ### Задание 1
 
-Код lab05/cli_text.py:
+Код lab06/cli_text.py:
 ```python
 '''Модуль с подкомандами:
 1) stats --input <txt> [--top 5] — анализ частот слов в тексте
@@ -58,7 +58,7 @@ if __name__ == "__main__":
 
 ### Задание 2
 
-Код lab05/cli_convert.py:
+Код lab06/cli_convert.py:
 ```python
 '''Модуль src/lab06/cli_convert.py с подкомандами:
 1) json2csv --in <path> --out <path> — json → csv
