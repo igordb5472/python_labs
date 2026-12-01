@@ -23,8 +23,6 @@ def binary_search(sorted_nums, x):
     binary_search([], 5) -> -1
     """
 
-    if len(sorted_nums) == 0:
-        return -1
     l, r = -1, len(sorted_nums) - 1
     while r - l > 1:
         m = (l + r) // 2
