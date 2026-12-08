@@ -22,8 +22,13 @@ def validate_student(rec) -> None:
         raise ValueError("rec must have birthdate field in ISO date format")
     if type(rec["group"]) != str or len(rec["group"]) == 0:
         raise ValueError("rec must have non-empty field group")
-    if type(rec["gpa"]) not in (int, float) or not 0 <= rec["gpa"] <= 5:
+    try:
+        gpa = float(rec["gpa"])
+        if not 0 <= gpa <= 5:
+            raise ValueError("rec gpa must be in range [0, 5]")
+    except:
         raise ValueError("rec must have float field gpa (0 <= gpa <= 5)")
+            
 
 def student_age(rec, today=None) -> int:
     validate_student(rec)
@@ -40,13 +45,13 @@ def student_age(rec, today=None) -> int:
 
 def format_student(rec) -> str:
     validate_student(rec)
-    print(f"{rec["fio"]} ({rec["group"]}), {student_age(rec["birthdate"])} лет, GPA {rec["gpa"]:.2f}")
+    return f"{rec["fio"]} ({rec["group"]}), {student_age(rec)} лет, GPA {rec["gpa"]:.2f}"
 
 def student_to_dict(rec) -> dict:
     return make_student(rec["fio"], rec["birthdate"], rec["group"], rec["gpa"])
 
 def student_from_dict(d) -> dict:
     if "fio" not in d or "birthdate" not in d or "group" not in d or "gpa" not in d:
-        return ValueError("d must have all of STUDENT_FIELDS")
+        raise ValueError("d must have all of STUDENT_FIELDS")
     return make_student(d["fio"], d["birthdate"], d["group"], d["gpa"])
         
